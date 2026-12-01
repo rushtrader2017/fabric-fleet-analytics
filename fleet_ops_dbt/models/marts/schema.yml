@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: fct_work_orders
+    description: "Grain: One row per unique maintenance work order."
+    columns:
+      - name: wo_id
+        tests:
+          - unique
+          - not_null
+      - name: asset_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_assets')
+              field: asset_id
+              config:
+                severity: warn
+      - name: priority
+        tests:
+          - accepted_values:
+              values: ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']
+      - name: total_estimated_cost_cad
+        tests:
+          - not_null

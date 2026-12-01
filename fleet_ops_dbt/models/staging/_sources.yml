@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: bronze_ops
+    database: lh_ops_bronze
+    schema: dbo
+    tables:
+      - name: bronze_assets
+      - name: bronze_work_orders
+      - name: bronze_service_events

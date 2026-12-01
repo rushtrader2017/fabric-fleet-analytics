@@ -1,0 +1,15 @@
+# Python virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# dbt build artifacts, logs, and local packages
+fleet_ops_dbt/target/
+fleet_ops_dbt/logs/
+fleet_ops_dbt/dbt_packages/
+logs/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
