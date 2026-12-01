@@ -12,14 +12,16 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('dim_assets')
-              field: asset_id
+              arguments:
+                to: ref('dim_assets')
+                field: asset_id
               config:
                 severity: warn
       - name: priority
         tests:
           - accepted_values:
-              values: ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']
+              arguments:
+                values: ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']
       - name: total_estimated_cost_cad
         tests:
           - not_null
