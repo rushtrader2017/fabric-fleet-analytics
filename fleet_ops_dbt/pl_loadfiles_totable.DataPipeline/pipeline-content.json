@@ -5,10 +5,7 @@
         "type": "Copy",
         "typeProperties": {
           "source": {
-            "type": "DelimitedTextSource",
-            "formatSettings": {
-              "type": "DelimitedTextReadSettings"
-            },
+            "type": "ParquetSource",
             "additionalColumns": [
               {
                 "name": "_ingested_at",
@@ -19,22 +16,22 @@
               }
             ],
             "storeSettings": {
-              "type": "LakehouseReadSettings",
+              "type": "AzureBlobStorageReadSettings",
               "recursive": true,
               "enablePartitionDiscovery": false
             },
+            "formatSettings": {
+              "type": "ParquetReadSettings"
+            },
             "datasetSettings": {
-              "type": "DelimitedText",
+              "type": "Parquet",
               "typeProperties": {
                 "location": {
-                  "type": "LakehouseLocation",
-                  "folderPath": "landing/2026/10",
-                  "fileName": "raw_assests.csv.csv"
+                  "type": "AzureBlobStorageLocation",
+                  "container": "synthetic",
+                  "folderPath": "2026/10/assets"
                 },
-                "columnDelimiter": ",",
-                "quoteChar": "\"",
-                "escapeChar": "\\",
-                "firstRowAsHeader": true
+                "compressionCodec": "snappy"
               },
               "schema": [],
               "connectionSettings": {
@@ -57,7 +54,7 @@
           },
           "sink": {
             "type": "LakehouseTableSink",
-            "tableActionOption": "Append",
+            "tableActionOption": "OverwriteSchema",
             "applyVOrder": false,
             "enableTimestampNtz": false,
             "partitionOption": "None",
@@ -93,7 +90,7 @@
                 "source": {
                   "name": "asset_id",
                   "type": "String",
-                  "physicalType": "String"
+                  "physicalType": "STRING"
                 },
                 "sink": {
                   "name": "asset_id",
@@ -104,7 +101,7 @@
                 "source": {
                   "name": "asset_tag",
                   "type": "String",
-                  "physicalType": "String"
+                  "physicalType": "STRING"
                 },
                 "sink": {
                   "name": "asset_tag",
@@ -115,7 +112,7 @@
                 "source": {
                   "name": "asset_type",
                   "type": "String",
-                  "physicalType": "String"
+                  "physicalType": "STRING"
                 },
                 "sink": {
                   "name": "asset_type",
@@ -126,7 +123,7 @@
                 "source": {
                   "name": "site_code",
                   "type": "String",
-                  "physicalType": "String"
+                  "physicalType": "STRING"
                 },
                 "sink": {
                   "name": "site_code",
@@ -136,19 +133,19 @@
               {
                 "source": {
                   "name": "commissioned_date",
-                  "type": "String",
-                  "physicalType": "String"
+                  "type": "Date",
+                  "physicalType": "DATE"
                 },
                 "sink": {
                   "name": "commissioned_date",
-                  "physicalType": "string"
+                  "physicalType": "date"
                 }
               },
               {
                 "source": {
                   "name": "status",
                   "type": "String",
-                  "physicalType": "String"
+                  "physicalType": "STRING"
                 },
                 "sink": {
                   "name": "status",
@@ -188,10 +185,7 @@
         "type": "Copy",
         "typeProperties": {
           "source": {
-            "type": "DelimitedTextSource",
-            "formatSettings": {
-              "type": "DelimitedTextReadSettings"
-            },
+            "type": "ParquetSource",
             "additionalColumns": [
               {
                 "name": "_ingested_at",
@@ -202,22 +196,22 @@
               }
             ],
             "storeSettings": {
-              "type": "LakehouseReadSettings",
+              "type": "AzureBlobStorageReadSettings",
               "recursive": true,
               "enablePartitionDiscovery": false
             },
+            "formatSettings": {
+              "type": "ParquetReadSettings"
+            },
             "datasetSettings": {
-              "type": "DelimitedText",
+              "type": "Parquet",
               "typeProperties": {
                 "location": {
-                  "type": "LakehouseLocation",
-                  "folderPath": "landing/2026/10",
-                  "fileName": "raw_work_orders.csv"
+                  "type": "AzureBlobStorageLocation",
+                  "container": "synthetic",
+                  "folderPath": "2026/10/work_orders"
                 },
-                "columnDelimiter": ",",
-                "quoteChar": "\"",
-                "escapeChar": "\\",
-                "firstRowAsHeader": true
+                "compressionCodec": "snappy"
               },
               "schema": [],
               "connectionSettings": {
@@ -240,7 +234,7 @@
           },
           "sink": {
             "type": "LakehouseTableSink",
-            "tableActionOption": "Append",
+            "tableActionOption": "OverwriteSchema",
             "applyVOrder": false,
             "enableTimestampNtz": false,
             "partitionOption": "None",
@@ -276,7 +270,7 @@
                 "source": {
                   "name": "wo_id",
                   "type": "String",
-                  "physicalType": "String"
+                  "physicalType": "STRING"
                 },
                 "sink": {
                   "name": "wo_id",
@@ -287,7 +281,7 @@
                 "source": {
                   "name": "asset_id",
                   "type": "String",
-                  "physicalType": "String"
+                  "physicalType": "STRING"
                 },
                 "sink": {
                   "name": "asset_id",
@@ -298,7 +292,7 @@
                 "source": {
                   "name": "priority",
                   "type": "String",
-                  "physicalType": "String"
+                  "physicalType": "STRING"
                 },
                 "sink": {
                   "name": "priority",
@@ -309,7 +303,7 @@
                 "source": {
                   "name": "wo_type",
                   "type": "String",
-                  "physicalType": "String"
+                  "physicalType": "STRING"
                 },
                 "sink": {
                   "name": "wo_type",
@@ -319,30 +313,30 @@
               {
                 "source": {
                   "name": "created_at",
-                  "type": "String",
-                  "physicalType": "String"
+                  "type": "DateTime",
+                  "physicalType": "TIMESTAMP_MICROS"
                 },
                 "sink": {
                   "name": "created_at",
-                  "physicalType": "string"
+                  "physicalType": "timestamp"
                 }
               },
               {
                 "source": {
                   "name": "completed_at",
-                  "type": "String",
-                  "physicalType": "String"
+                  "type": "DateTime",
+                  "physicalType": "TIMESTAMP_MICROS"
                 },
                 "sink": {
                   "name": "completed_at",
-                  "physicalType": "string"
+                  "physicalType": "timestamp"
                 }
               },
               {
                 "source": {
                   "name": "technician_id",
                   "type": "String",
-                  "physicalType": "String"
+                  "physicalType": "STRING"
                 },
                 "sink": {
                   "name": "technician_id",
@@ -352,23 +346,23 @@
               {
                 "source": {
                   "name": "labor_hours",
-                  "type": "String",
-                  "physicalType": "String"
+                  "type": "Double",
+                  "physicalType": "DOUBLE"
                 },
                 "sink": {
                   "name": "labor_hours",
-                  "physicalType": "string"
+                  "physicalType": "double"
                 }
               },
               {
                 "source": {
                   "name": "parts_cost_cad",
-                  "type": "String",
-                  "physicalType": "String"
+                  "type": "Double",
+                  "physicalType": "DOUBLE"
                 },
                 "sink": {
                   "name": "parts_cost_cad",
-                  "physicalType": "string"
+                  "physicalType": "double"
                 }
               },
               {
@@ -411,10 +405,7 @@
         "type": "Copy",
         "typeProperties": {
           "source": {
-            "type": "DelimitedTextSource",
-            "formatSettings": {
-              "type": "DelimitedTextReadSettings"
-            },
+            "type": "ParquetSource",
             "additionalColumns": [
               {
                 "name": "_ingested_at",
@@ -425,22 +416,22 @@
               }
             ],
             "storeSettings": {
-              "type": "LakehouseReadSettings",
+              "type": "AzureBlobStorageReadSettings",
               "recursive": true,
               "enablePartitionDiscovery": false
             },
+            "formatSettings": {
+              "type": "ParquetReadSettings"
+            },
             "datasetSettings": {
-              "type": "DelimitedText",
+              "type": "Parquet",
               "typeProperties": {
                 "location": {
-                  "type": "LakehouseLocation",
-                  "folderPath": "landing/2026/10",
-                  "fileName": "raw_service_events.csv"
+                  "type": "AzureBlobStorageLocation",
+                  "container": "synthetic",
+                  "folderPath": "2026/10/service_events"
                 },
-                "columnDelimiter": ",",
-                "quoteChar": "\"",
-                "escapeChar": "\\",
-                "firstRowAsHeader": true
+                "compressionCodec": "snappy"
               },
               "schema": [],
               "connectionSettings": {
@@ -463,7 +454,7 @@
           },
           "sink": {
             "type": "LakehouseTableSink",
-            "tableActionOption": "Append",
+            "tableActionOption": "OverwriteSchema",
             "applyVOrder": false,
             "enableTimestampNtz": false,
             "partitionOption": "None",
@@ -499,7 +490,7 @@
                 "source": {
                   "name": "event_id",
                   "type": "String",
-                  "physicalType": "String"
+                  "physicalType": "STRING"
                 },
                 "sink": {
                   "name": "event_id",
@@ -510,7 +501,7 @@
                 "source": {
                   "name": "wo_id",
                   "type": "String",
-                  "physicalType": "String"
+                  "physicalType": "STRING"
                 },
                 "sink": {
                   "name": "wo_id",
@@ -521,7 +512,7 @@
                 "source": {
                   "name": "event_type",
                   "type": "String",
-                  "physicalType": "String"
+                  "physicalType": "STRING"
                 },
                 "sink": {
                   "name": "event_type",
@@ -531,19 +522,19 @@
               {
                 "source": {
                   "name": "event_timestamp",
-                  "type": "String",
-                  "physicalType": "String"
+                  "type": "DateTime",
+                  "physicalType": "TIMESTAMP_MICROS"
                 },
                 "sink": {
                   "name": "event_timestamp",
-                  "physicalType": "string"
+                  "physicalType": "timestamp"
                 }
               },
               {
                 "source": {
                   "name": "notes",
                   "type": "String",
-                  "physicalType": "String"
+                  "physicalType": "STRING"
                 },
                 "sink": {
                   "name": "notes",

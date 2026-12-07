@@ -1,4 +1,5 @@
-create view [intermediate].[int_work_order_sla] as WITH work_orders AS (
+create view [intermediate].[int_work_order_sla] as -- Description goes here
+WITH work_orders AS (
     SELECT * FROM [wh_ops_analytics].[staging].[stg_work_orders]
 ),
 
