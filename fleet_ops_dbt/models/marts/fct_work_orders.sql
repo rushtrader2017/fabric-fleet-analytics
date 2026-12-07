@@ -1,4 +1,4 @@
-// This model is used to create a fact table for work orders, including SLA information and cost calculations.
+-- This model is used to create a fact table for work orders, including SLA information and cost calculations.
 
 WITH sla AS (
     SELECT * FROM {{ ref('int_work_order_sla') }}

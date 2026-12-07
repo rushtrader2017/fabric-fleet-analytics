@@ -1,3 +1,4 @@
+-- Description goes here
 WITH work_orders AS (
     SELECT * FROM {{ ref('stg_work_orders') }}
 ),
