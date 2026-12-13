@@ -1,3 +1,4 @@
+-- This is a dbt model that creates a dimension table for assets.
 WITH assets AS (
     SELECT * FROM {{ ref('stg_assets') }}
 )
