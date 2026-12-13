@@ -1,0 +1,76 @@
+table dim_assets
+	lineageTag: 0fb55040-cf20-47c5-b2a4-5e16b070864b
+	sourceLineageTag: [marts].[dim_assets]
+
+	column asset_id
+		dataType: string
+		lineageTag: 4a42dfd6-4ae9-42ae-a5ae-6e33f97091b1
+		sourceLineageTag: asset_id
+		summarizeBy: none
+		sourceColumn: asset_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_tag
+		dataType: string
+		lineageTag: 41d4b822-f726-4a4f-a9ef-de26056f9648
+		sourceLineageTag: asset_tag
+		summarizeBy: none
+		sourceColumn: asset_tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_type
+		dataType: string
+		lineageTag: 11ec1299-b2b2-409a-bfea-1471fb0cee2c
+		sourceLineageTag: asset_type
+		summarizeBy: none
+		sourceColumn: asset_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_code
+		dataType: string
+		lineageTag: b1d17a0a-9d8f-4a12-bb39-50f08b1fc2f0
+		sourceLineageTag: site_code
+		summarizeBy: none
+		sourceColumn: site_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column commissioned_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 55dc9b97-2378-4b33-8446-1faf5bb26f47
+		sourceLineageTag: commissioned_date
+		summarizeBy: none
+		sourceColumn: commissioned_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 25b71a1f-ff35-42c6-9290-eb220a0b2f1e
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_age_days
+		dataType: int64
+		formatString: 0
+		lineageTag: c0cbe13c-4ad1-4611-b63c-4e03ca1fc9f8
+		sourceLineageTag: asset_age_days
+		summarizeBy: sum
+		sourceColumn: asset_age_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_assets = entity
+		mode: directLake
+		source
+			entityName: dim_assets
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_ops_analytics'
+

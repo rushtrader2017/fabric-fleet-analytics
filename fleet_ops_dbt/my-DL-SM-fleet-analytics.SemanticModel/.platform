@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "my-DL-SM-fleet-analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e8728285-121d-b87a-4cf1-84298253f078"
+  }
+}

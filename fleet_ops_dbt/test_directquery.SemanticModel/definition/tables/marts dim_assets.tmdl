@@ -1,0 +1,81 @@
+table 'marts dim_assets'
+	lineageTag: 595612fb-32e1-4359-8aa0-47ccc8922e65
+
+	column asset_id
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 388e5f05-ebf4-46d2-8fc5-51b394c47230
+		summarizeBy: none
+		sourceColumn: asset_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_tag
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 08930f50-7200-47c8-8a3c-1f42252bbef5
+		summarizeBy: none
+		sourceColumn: asset_tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_type
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 36924b4c-6daa-4fc2-a8d1-15c8c02432e7
+		summarizeBy: none
+		sourceColumn: asset_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_code
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a9b335cf-755c-45e4-93bc-4ad7a6ead355
+		summarizeBy: none
+		sourceColumn: site_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column commissioned_date
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: 947babca-b11f-4c8a-9716-da26588527df
+		summarizeBy: none
+		sourceColumn: commissioned_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a58d766b-1ccc-412f-bcdd-d557d8430230
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_age_days
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 096482cd-f8ba-4ac3-aa75-8b1b99df8d4e
+		summarizeBy: sum
+		sourceColumn: asset_age_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'marts dim_assets' = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("axy37lzfcyau5ihylcmawbyyny-2ucun2faxxgu7nfmgnjw7z3fga.datawarehouse.fabric.microsoft.com", "wh_ops_analytics"),
+				    marts_dim_assets = Source{[Schema="marts",Item="dim_assets"]}[Data]
+				in
+				    marts_dim_assets
+
+	annotation PBI_ResultType = Table
+

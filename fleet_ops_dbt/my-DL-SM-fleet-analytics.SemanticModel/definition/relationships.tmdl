@@ -1,0 +1,4 @@
+relationship f1503bfe-884d-f063-e64c-ca8e267a7924
+	fromColumn: dim_assets.asset_id
+	toColumn: fct_work_orders.asset_id
+

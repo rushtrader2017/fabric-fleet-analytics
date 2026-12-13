@@ -1,0 +1,27 @@
+table _Measures
+	lineageTag: a0e5b837-8d21-4b07-a4f8-0d502e671479
+
+	measure 'Total Work Orders Count' = COUNT(fct_work_orders[wo_id])
+		formatString: 0
+		lineageTag: 4ce537ad-45f0-4cc2-8bfa-da8e0521b8ef
+
+		changedProperty = Name
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 67605a99-ce51-49a5-8792-4f9f6980eb1f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 99ca267f59054225a53b2c22a7ca27bd
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+
