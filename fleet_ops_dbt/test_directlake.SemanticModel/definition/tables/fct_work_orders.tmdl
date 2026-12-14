@@ -1,0 +1,194 @@
+table fct_work_orders
+	lineageTag: 1df45c20-ce48-4733-8b85-972d6a392c5c
+	sourceLineageTag: [marts].[fct_work_orders]
+
+	column wo_id
+		dataType: string
+		lineageTag: b5d098f8-0a71-458c-8202-97c034156609
+		sourceLineageTag: wo_id
+		summarizeBy: none
+		sourceColumn: wo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_id
+		dataType: string
+		lineageTag: 5583b58d-6486-466b-8b66-d30b36a65cbb
+		sourceLineageTag: asset_id
+		summarizeBy: none
+		sourceColumn: asset_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority
+		dataType: string
+		lineageTag: 24ceab73-32a8-484e-a32d-f3e5751a5115
+		sourceLineageTag: priority
+		summarizeBy: none
+		sourceColumn: priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column wo_type
+		dataType: string
+		lineageTag: f10164fe-9dde-44b1-8758-b8e472ea5a55
+		sourceLineageTag: wo_type
+		summarizeBy: none
+		sourceColumn: wo_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column technician_id
+		dataType: string
+		lineageTag: ab252074-f271-41e3-a2f5-4ee065647eb6
+		sourceLineageTag: technician_id
+		summarizeBy: none
+		sourceColumn: technician_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 18a8a674-ad20-405b-8665-a027fbb475fe
+		sourceLineageTag: created_at
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatched_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d5780c92-33c2-4a4f-bd0d-0a11aaf243cf
+		sourceLineageTag: dispatched_at
+		summarizeBy: none
+		sourceColumn: dispatched_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_site_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: aa33a05c-f100-4d31-9e9d-a38bef2f30b8
+		sourceLineageTag: on_site_at
+		summarizeBy: none
+		sourceColumn: on_site_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column completed_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d7c6ccd5-5150-4f2f-bbcf-6b09b82d4818
+		sourceLineageTag: completed_at
+		summarizeBy: none
+		sourceColumn: completed_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column wo_status
+		dataType: string
+		lineageTag: aa7dfa36-175f-4b0a-997f-227b3e78fca5
+		sourceLineageTag: wo_status
+		summarizeBy: none
+		sourceColumn: wo_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_response_mins
+		dataType: int64
+		formatString: 0
+		lineageTag: 47d8252d-c67e-4faa-a03a-73fb68805539
+		sourceLineageTag: dispatch_response_mins
+		summarizeBy: sum
+		sourceColumn: dispatch_response_mins
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_resolution_hours
+		dataType: double
+		lineageTag: f2ca94ec-f12a-47eb-9120-abcb683f0003
+		sourceLineageTag: total_resolution_hours
+		summarizeBy: sum
+		sourceColumn: total_resolution_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sla_target_hours
+		dataType: decimal
+		formatString: \$#,0.###############;-\$#,0.###############;\$#,0.###############
+		lineageTag: 380e5dcd-70c5-496a-a66b-cb32f20d51c1
+		sourceLineageTag: sla_target_hours
+		summarizeBy: sum
+		sourceColumn: sla_target_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	column is_sla_met
+		dataType: int64
+		formatString: 0
+		lineageTag: bf57877e-2f79-4207-88cd-b2346eeae3ae
+		sourceLineageTag: is_sla_met
+		summarizeBy: sum
+		sourceColumn: is_sla_met
+
+		annotation SummarizationSetBy = Automatic
+
+	column labor_hours
+		dataType: decimal
+		formatString: \$#,0.###############;-\$#,0.###############;\$#,0.###############
+		lineageTag: cd981e0b-6af6-4eb0-8005-cd6dc68625a7
+		sourceLineageTag: labor_hours
+		summarizeBy: sum
+		sourceColumn: labor_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	column parts_cost_cad
+		dataType: decimal
+		formatString: \$#,0.###############;-\$#,0.###############;\$#,0.###############
+		lineageTag: 568f9098-1016-4bfe-a918-1d4046fbb3a1
+		sourceLineageTag: parts_cost_cad
+		summarizeBy: sum
+		sourceColumn: parts_cost_cad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	column total_estimated_cost_cad
+		dataType: decimal
+		formatString: \$#,0.###############;-\$#,0.###############;\$#,0.###############
+		lineageTag: c0d24df5-e521-46f9-81b8-7fc1a20ec502
+		sourceLineageTag: total_estimated_cost_cad
+		summarizeBy: sum
+		sourceColumn: total_estimated_cost_cad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-CA"}
+
+	column total_events
+		dataType: int64
+		formatString: 0
+		lineageTag: 8abeab36-2223-400d-ba11-5192782042fa
+		sourceLineageTag: total_events
+		summarizeBy: sum
+		sourceColumn: total_events
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_work_orders = entity
+		mode: directLake
+		source
+			entityName: fct_work_orders
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_ops_analytics'
+

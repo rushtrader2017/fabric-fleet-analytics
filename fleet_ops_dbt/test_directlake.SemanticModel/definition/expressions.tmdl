@@ -1,0 +1,9 @@
+expression 'DirectLake - wh_ops_analytics' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/e84605d5-bda0-4fcd-b4ac-33536fe76530/cbbd048d-31e6-4621-a369-79d82c129759", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: c09c9050-8e5f-4140-a2f5-4257433ce40b
+
+	annotation PBI_IncludeFutureArtifacts = False
+
