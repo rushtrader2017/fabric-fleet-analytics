@@ -35,7 +35,7 @@
 
 # MARKDOWN ********************
 
-# # This is a script to dynamically create sample data for lh_ops_bronze lakeshouse as a raw source data
+# # This is a script to dynamically create sample data for lh_ops_bronze lakeshouse as a raw source data.
 
 # CELL ********************
 
