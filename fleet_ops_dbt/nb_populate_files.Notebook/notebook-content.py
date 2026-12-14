@@ -33,6 +33,10 @@
 # META   "language_group": "synapse_pyspark"
 # META }
 
+# MARKDOWN ********************
+
+# # This is a script to dynamically create sample data for lh_ops_bronze lakeshouse as a raw source data
+
 # CELL ********************
 
 from pyspark.sql import functions as F
